@@ -229,6 +229,7 @@ export default function Terminal({ api }: { api: any }) {
           type="button"
           aria-label="Toggle theme"
           title="Toggle theme"
+          onPointerDown={(e) => e.stopPropagation()}
           onClick={(e) => { e.stopPropagation(); api.toggleTheme(); }}
         >
           {api.theme === "dark" ? (
