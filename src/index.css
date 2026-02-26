@@ -11,6 +11,23 @@
   --win: rgba(12, 16, 22, 0.74);
   --winBorder: rgba(255, 255, 255, 0.12);
   --bar: rgba(255, 255, 255, 0.06);
+
+  --bgGlow1: rgba(56, 189, 248, 0.12);
+  --bgGlow2: rgba(34, 197, 94, 0.10);
+  --bgGlow3: rgba(168, 85, 247, 0.08);
+  --bgVignetteDark: rgba(0, 0, 0, 0.92);
+  --bgVignetteMid: rgba(0, 0, 0, 0.55);
+  --bgLinearStart: rgba(0, 0, 0, 0.78);
+  --bgLinearMid: rgba(0, 0, 0, 0.42);
+  --bgLinearEnd: rgba(0, 0, 0, 0.88);
+
+  --scanline-c1: rgba(255, 255, 255, 0.15);
+  --scanline-c2: rgba(0, 0, 0, 0);
+  --scanline-opacity: 0.45;
+  --scanline-blend: overlay;
+  --grain-opacity: 0.25;
+  --wallpaper-blend: screen;
+  --wallpaper-opacity: 1;
 }
 
 html[data-theme="light"] {
@@ -26,6 +43,25 @@ html[data-theme="light"] {
   --win: rgba(255, 255, 255, 0.78);
   --winBorder: rgba(11, 15, 20, 0.14);
   --bar: rgba(11, 15, 20, 0.06);
+
+  --bgGlow1: rgba(37, 99, 235, 0.08);
+  --bgGlow2: rgba(21, 128, 61, 0.06);
+  --bgGlow3: rgba(107, 33, 168, 0.05);
+
+  /* Light gray vignettes pointing to white edges */
+  --bgVignetteDark: rgba(0, 0, 0, 0.15);
+  --bgVignetteMid: rgba(0, 0, 0, 0.05);
+  --bgLinearStart: rgba(0, 0, 0, 0.1);
+  --bgLinearMid: rgba(0, 0, 0, 0.02);
+  --bgLinearEnd: rgba(0, 0, 0, 0.15);
+
+  --scanline-c1: rgba(0, 0, 0, 0.20);
+  --scanline-c2: rgba(255, 255, 255, 0);
+  --scanline-opacity: 0.65;
+  --scanline-blend: normal;
+  --grain-opacity: 0.15;
+  --wallpaper-blend: multiply;
+  --wallpaper-opacity: 1;
 }
 
 * {
@@ -44,6 +80,14 @@ body {
   background: var(--bg);
   overflow: hidden;
   font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Global transitions for theme swap */
+*,
+*::before,
+*::after {
+  transition: background-color 0.4s ease, background 0.4s ease, color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
 }
 
 .page {
@@ -51,26 +95,66 @@ body {
   height: 100%;
 }
 
-/* Background: subtle plus-grid + glow */
+/* =========================
+   Background: CRT terminal vibe
+   ========================= */
 .bg {
   position: absolute;
   inset: 0;
   pointer-events: none;
+  z-index: 0;
+
+  /* glow + vignette */
   background:
-    radial-gradient(900px circle at 50% 20%, rgba(56, 189, 248, 0.12), transparent 55%),
-    radial-gradient(900px circle at 15% 80%, rgba(168, 85, 247, 0.10), transparent 60%),
-    radial-gradient(800px circle at 85% 75%, rgba(59, 130, 246, 0.10), transparent 55%);
+    radial-gradient(1100px circle at 55% 18%, var(--bgGlow1), transparent 60%),
+    radial-gradient(900px circle at 18% 85%, var(--bgGlow2), transparent 62%),
+    radial-gradient(800px circle at 86% 78%, var(--bgGlow3), transparent 62%),
+    radial-gradient(ellipse at 50% 45%, rgba(0, 0, 0, 0) 0%, var(--bgVignetteMid) 65%, var(--bgVignetteDark) 100%),
+    linear-gradient(180deg, var(--bgLinearStart), var(--bgLinearMid) 45%, var(--bgLinearEnd));
+  transition: background 0.4s ease;
 }
 
+/* scanlines */
 .bg::before {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='white' stroke-opacity='0.9' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M28 23v10M23 28h10'/%3E%3C/g%3E%3C/svg%3E");
+
+  background:
+    repeating-linear-gradient(to bottom,
+      var(--scanline-c1) 0px,
+      var(--scanline-c1) 1px,
+      var(--scanline-c2) 2px,
+      var(--scanline-c2) 6px);
+
+  opacity: var(--scanline-opacity);
+  mix-blend-mode: var(--scanline-blend);
+  animation: scanlines 10s linear infinite;
+  transform: translateZ(0);
+}
+
+/* grain */
+.bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
   background-repeat: repeat;
-  background-size: 56px 56px;
-  opacity: 0.20;
-  mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0.25) 65%, rgba(0, 0, 0, 0));
+  background-size: 260px 260px;
+
+  opacity: var(--grain-opacity);
+  mix-blend-mode: var(--scanline-blend);
+}
+
+@keyframes scanlines {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 0 72px;
+  }
 }
 
 .matrix {
@@ -85,7 +169,7 @@ body {
   position: absolute;
   left: 50%;
   top: 50%;
-  transform: translate3d(calc(-50% + var(--x)), calc(-50% + var(--y)), 0);
+  transform: translate(-50%, -50%);
   width: min(900px, 92vw);
   height: min(540px, 72vh);
   border-radius: 14px;
@@ -108,12 +192,7 @@ body {
   padding: 0 12px;
   background: var(--bar);
   border-bottom: 1px solid var(--winBorder);
-  cursor: grab;
   user-select: none;
-}
-
-.titlebar:active {
-  cursor: grabbing;
 }
 
 .traffic {
@@ -291,55 +370,26 @@ a:hover {
   .matrix {
     display: none;
   }
+
+  .bg::before {
+    animation: none;
+  }
 }
 
-/* Background CS Matrix / Data Flow Elements */
-.bg-container {
+.term-wallpaper {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 20px;
-  padding: 40px;
-  opacity: 0.05;
-  color: var(--fg);
-  font-size: 11px;
-  overflow: hidden;
-}
+  z-index: 1;
 
-.bg-column {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  opacity: 0.8;
-  animation: slide-up 120s linear infinite;
-}
+  /* keep it subtle + centered */
+  opacity: var(--wallpaper-opacity);
+  filter: blur(0.25px);
 
-.bg-column:nth-child(even) {
-  animation: slide-down 140s linear infinite;
-  opacity: 0.6;
-}
+  -webkit-mask-image: radial-gradient(circle at 50% 45%, rgba(0, 0, 0, 0.95), rgba(0, 0, 0, 0.0) 80%);
+  mask-image: radial-gradient(circle at 50% 45%, rgba(0, 0, 0, 0.95), rgba(0, 0, 0, 0.0) 80%);
 
-@keyframes slide-up {
-  0% {
-    transform: translateY(0);
-  }
-
-  100% {
-    transform: translateY(-1000px);
-  }
-}
-
-@keyframes slide-down {
-  0% {
-    transform: translateY(-1000px);
-  }
-
-  100% {
-    transform: translateY(0);
-  }
+  mix-blend-mode: var(--wallpaper-blend);
 }
 
 /* Responsiveness */

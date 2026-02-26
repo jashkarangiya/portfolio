@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { CSSProperties } from "react";
 import { COMMAND_DEFS } from "./commands.ts";
 
 function tokenize(input: string) {
@@ -17,9 +16,6 @@ export default function Terminal({ api }: { api: any }) {
   const [input, setInput] = useState("");
   const [history, setHistory] = useState<string[]>([]);
   const [historyIndex, setHistoryIndex] = useState(-1);
-
-  const [pos, setPos] = useState({ x: 0, y: 0 });
-  const dragRef = useRef<any>(null);
 
   const outRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -71,9 +67,9 @@ export default function Terminal({ api }: { api: any }) {
     addLine({ type: "text", tone: "default", text: "Software Engineer @ Arizona State University\nBuilding full-stack systems and exploring AI.\nStatus: Website Coming Soon" });
 
     addLine({ type: "cmd", prompt: "jashkarangiya@MacBook-Pro ~ %", text: "./init_contact.sh" });
-    addLine({ type: "link", label: "Email", url: "mailto:jash.karangiya@example.com" });
+    addLine({ type: "link", label: "Email", url: "mailto:jkarangiya06@gmail.com" });
     addLine({ type: "link", label: "GitHub", url: "https://github.com/jashkarangiya" });
-    addLine({ type: "link", label: "LinkedIn", url: "https://linkedin.com/in/jashkarangiya" });
+    addLine({ type: "link", label: "LinkedIn", url: "https://linkedin.com/in/jash-karangiya" });
 
     addLine({ type: "text", tone: "muted", text: "\nType `help` to see interactive commands." });
 
@@ -176,47 +172,13 @@ export default function Terminal({ api }: { api: any }) {
     }
   };
 
-  const onBarPointerDown = (e: any) => {
-    if (e.button !== 0) return;
-    dragRef.current = {
-      startX: e.clientX,
-      startY: e.clientY,
-      baseX: pos.x,
-      baseY: pos.y,
-      pointerId: e.pointerId,
-    };
-    e.currentTarget.setPointerCapture(e.pointerId);
-  };
-
-  const onBarPointerMove = (e: any) => {
-    if (!dragRef.current) return;
-    const dx = e.clientX - dragRef.current.startX;
-    const dy = e.clientY - dragRef.current.startY;
-    setPos({ x: dragRef.current.baseX + dx, y: dragRef.current.baseY + dy });
-  };
-
-  const onBarPointerUp = (e: any) => {
-    if (!dragRef.current) return;
-    try {
-      e.currentTarget.releasePointerCapture(dragRef.current.pointerId);
-    } catch { }
-    dragRef.current = null;
-  };
-
   return (
     <div
       className="terminal-window"
-      style={{ "--x": `${pos.x}px`, "--y": `${pos.y}px` } as CSSProperties}
       onMouseDown={() => inputRef.current?.focus()}
     >
       <div
         className="titlebar"
-        onPointerDown={onBarPointerDown}
-        onPointerMove={onBarPointerMove}
-        onPointerUp={onBarPointerUp}
-        onDoubleClick={() => setPos({ x: 0, y: 0 })}
-        role="button"
-        tabIndex={0}
       >
         <div className="traffic" aria-hidden="true">
           <span className="dot red" />

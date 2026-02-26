@@ -77,8 +77,8 @@ export const COMMAND_DEFS = [
       ctx.print("Links:", "accent");
 
       ctx.link("GitHub", "https://github.com/jashkarangiya");
-      ctx.link("LinkedIn", "https://linkedin.com/in/jashkarangiya");
-      ctx.link("Email", "mailto:jash.karangiya@example.com");
+      ctx.link("LinkedIn", "https://linkedin.com/in/jash-karangiya");
+      ctx.link("Email", "mailto:jkarangiya06@gmail.com");
 
       ctx.print("");
       ctx.print("Tip: use `open github` / `open linkedin` / `open email`", "muted");
@@ -98,8 +98,8 @@ export const COMMAND_DEFS = [
 
       const map: Record<string, string> = {
         github: "https://github.com/jashkarangiya",
-        linkedin: "https://linkedin.com/in/jashkarangiya",
-        email: "mailto:jash.karangiya@example.com",
+        linkedin: "https://linkedin.com/in/jash-karangiya",
+        email: "mailto:jkarangiya06@gmail.com",
       };
 
       const url = map[target] || args[0];
