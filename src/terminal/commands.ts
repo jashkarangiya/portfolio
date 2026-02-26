@@ -53,7 +53,7 @@ export const COMMAND_DEFS = [
       ctx.print(`Build:   [${bar(8, 12)}] ${pct}%`, "ok");
       ctx.print("Deploy:  queued", "muted");
       ctx.print("ETA:     soon™", "muted");
-      ctx.print("Note:    type `help` to explore commands", "muted");
+      ctx.print("Note:    This is a temporary coming-soon stub. The real portfolio is under construction.", "warn");
     },
   },
 
@@ -62,9 +62,10 @@ export const COMMAND_DEFS = [
     description: "Who is this? (edit this text)",
     usage: "about",
     run: (ctx: any) => {
-      ctx.print("Hi.", "accent");
-      ctx.print("I’m Jash Karangiya — building something clean, fast, and slightly over-engineered.", "muted");
-      ctx.print("This page is a terminal teaser while the portfolio ships.", "muted");
+      ctx.print("Hi. I'm Jash Karangiya.", "accent");
+      ctx.print("I build full-stack web apps—frontend to backend—and I work with NLP and AI agents.", "muted");
+      ctx.print("The agents do the heavy typing; I do the architecture, reviews, and shipping.", "muted");
+      ctx.print("This page is just a terminal teaser while the actual portfolio is being built. Coming soon!", "warn");
       ctx.print("Type `links` to find me, or `open github` to jump straight in.", "muted");
     },
   },

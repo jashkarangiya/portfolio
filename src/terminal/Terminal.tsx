@@ -64,7 +64,7 @@ export default function Terminal({ api }: { api: any }) {
     addLine({ type: "text", tone: "default", text: "Jash Karangiya" });
 
     addLine({ type: "cmd", prompt: "jashkarangiya@MacBook-Pro ~ %", text: "cat status.txt" });
-    addLine({ type: "text", tone: "default", text: "Software Engineer @ Arizona State University\nBuilding full-stack systems and exploring AI.\nStatus: Website Coming Soon" });
+    addLine({ type: "text", tone: "default", text: "I build full-stack web apps—frontend to backend—and I work with NLP and AI agents.\nThe agents do the heavy typing; I do the architecture, reviews, and shipping.\n\nStatus: Temporary terminal stub. V1.0 Portfolio Coming Soon." });
 
     addLine({ type: "cmd", prompt: "jashkarangiya@MacBook-Pro ~ %", text: "./init_contact.sh" });
     addLine({ type: "link", label: "Email", url: "mailto:jkarangiya06@gmail.com" });
