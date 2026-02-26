@@ -416,4 +416,8 @@ a:hover {
     padding: 0 8px;
     height: 38px;
   }
+
+  .desktop-hint {
+    display: none;
+  }
 }

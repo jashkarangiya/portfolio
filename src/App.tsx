@@ -73,7 +73,10 @@ export default function App() {
 
       <Terminal api={api} />
       <div className="corner-hint" aria-hidden="true">
-        Tip: type <span className="kbd">help</span> · <span className="kbd">Tab</span> autocomplete · <span className="kbd">↑</span> history · <span className="kbd">Ctrl+L</span> clear
+        Tip: type <span className="kbd">help</span>
+        <span className="desktop-hint">
+          {" "}· <span className="kbd">Tab</span> autocomplete · <span className="kbd">↑</span> history · <span className="kbd">Ctrl+L</span> clear
+        </span>
       </div>
     </div>
   );
